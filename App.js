@@ -1,4 +1,3 @@
-// App.js
 import React, { useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
@@ -10,11 +9,11 @@ import TasksScreen from './screens/TasksScreen';
 import TaskDetailsScreen from './screens/TaskDetailsScreen';
 import ProfileScreen from './screens/ProfileScreen';
 
-// ROOT STACK
+
 const RootStack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// 🟢 STACK POUR LES TÂCHES (Navbar reste affichée)
+
 const TasksStack = createNativeStackNavigator();
 
 function TasksStackNavigator({ userId }) {
@@ -24,13 +23,11 @@ function TasksStackNavigator({ userId }) {
         {props => <TasksScreen {...props} userId={userId} />}
       </TasksStack.Screen>
 
-      {/* 🔥 TaskDetails fait partie du même onglet → NAVBAR OK */}
       <TasksStack.Screen name="TaskDetails" component={TaskDetailsScreen} />
     </TasksStack.Navigator>
   );
 }
 
-// 🟣 NAVBAR EN BAS
 function MainTabs({ userId }) {
   return (
     <Tab.Navigator
@@ -44,12 +41,12 @@ function MainTabs({ userId }) {
         },
       })}
     >
-      {/* Onglet Tâches */}
+      
       <Tab.Screen name="Tasks" options={{ title: "Tâches" }}>
         {props => <TasksStackNavigator {...props} userId={userId} />}
       </Tab.Screen>
 
-      {/* Onglet Profil */}
+      
       <Tab.Screen name="Profile" options={{ title: "Profil" }}>
         {props => <ProfileScreen {...props} userId={userId} />}
       </Tab.Screen>
@@ -57,7 +54,7 @@ function MainTabs({ userId }) {
   );
 }
 
-// APP PRINCIPALE
+
 export default function App() {
   const [user, setUser] = useState(null);
 

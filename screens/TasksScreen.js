@@ -1,4 +1,3 @@
-// screens/TasksScreen.js
 import React from 'react';
 import { View, Text, StyleSheet, Image, ScrollView, TouchableOpacity } from 'react-native';
 
@@ -49,8 +48,6 @@ export default function TasksScreen({ navigation }) {
           <Text style={styles.cardText}>{task.desc}</Text>
 
           <Image source={task.image} style={styles.img} />
-
-          {/* 🔥 Bouton Voir détails */}
           <TouchableOpacity
             style={styles.button}
             onPress={() => navigation.navigate("TaskDetails", { task })}
